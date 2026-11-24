@@ -1,0 +1,20 @@
+pos,kategorie,bauteil,menge,spezifikation,einzelpreis_eur,summe_eur
+1.1,Optik,Hauptspiegel-Set D203F1600 (eBay 800420732685),7,"Skyoptikst DE sphaerisch 1/10 lambda D=203mm F=1600mm",139.00,973.00
+1.2,Optik,Neutrales Aquarien-Silikon,1,"Essigfrei/neutralvernetzend (3 Klebepunkte pro Spiegel)",10.00,10.00
+2.1,Antrieb,Schrittmotor NEMA 17 (5er-Pack a 25 EUR),25,"21 benoetigt + 4 Reserve (bevorzugt 23mm Pancake)",5.00,125.00
+2.2,Antrieb,Schrittmotor-Treiber A4988 / DRV8825,21,"1/16 Mikroschritt (optional TMC2209 +20 EUR)",1.60,33.60
+2.3,Antrieb,Wellenkupplung 5mm auf 6mm (Alu starr),21,"NEMA-17-Welle auf M6-Gewindestange",1.00,21.00
+2.4,Antrieb,Gewindestange M6 Edelstahl A2 (1m),2,"Ablaengen auf 21x 70mm (1.0mm Steigung, selbsthemmend)",3.50,7.00
+2.5,Antrieb,Messing-Sechskantmutter M6,30,"Reibungsarm fuer 3D-gedruckte Laufmutter",0.25,7.50
+2.6,Antrieb,Zugfedern 1.0x8x35mm (~12-15 N),25,"3x pro Spiegel fuer spielfreie Maxwell-Kinematik",0.80,20.00
+2.7,Antrieb,Unterlegscheiben DIN 9021 M6 (18mm),10,"Harte Plan-Auflage fuer 3. Maxwell-Kinematikpunkt",0.15,1.50
+3.1,Elektronik,ESP32 DevKit Mikrocontroller,1,"Shared STEP/DIR + I2C-Master",7.00,7.00
+3.2,Elektronik,MCP23017 16-Bit I2C GPIO-Expander,2,"Adressen 0x20 & 0x21 = 32 GPIOs fuer 21x ENABLE",2.50,5.00
+3.3,Elektronik,Schaltnetzteil 12V 3A,1,"Sequenzieller Betrieb (immer nur 1 Motor aktiv)",14.00,14.00
+3.4,Elektronik,Verteilerplatine + 21x 100uF Elkos + Kabel,1,"VMOT-Stuetzelkos, Buchsenleisten, 4.7k Pullups",25.00,25.00
+4.1,Struktur,Alu-Nutprofil 30x30mm Nut 8 + Winkel/Nutensteine,6,"Sechseck-Aussenring + Zentralkreuz (~680mm Dia)",12.00,72.00
+4.2,Struktur,Carbonrohr 20x18mm (1650mm),6,"6x Truss-Streben (Alu spart ~45 EUR, +1.5 kg)",14.00,84.00
+4.3,Struktur,Filament PETG/ASA schwarz matt (1kg),2,"Zellen, 3.99-deg-Keile, Muttern, Fokusspinne",20.00,40.00
+4.4,Struktur,Schraubenset M3/M4/M6 + Stoppmuttern,1,"84x M3x8 NEMA17, M4 Zellenverbinder, M6 Rahmen",18.00,18.00
+4.5,Empfaenger,Prime-Focus-Kamera (SVBONY SV105 / RPi HQ Cam),1,"Ohne Objektiv bei F=1600mm (nur 1.6% Abschattung)",55.00,55.00
+4.6,Montierung,Dobson-Rockerbox (Birkenmultiplex 18mm + Teflon),1,"Optional fuer ~25 kg Gesamtgewicht",65.00,65.00

@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-Optik- und Kinematik-Rechner fuer ein segmentiertes DIY-Spiegelteleskop (7 oder 19 Spiegel).
+Optik- und Kinematik-Rechner fuer segmentierte DIY-Spiegelteleskope (Plan 1: D114 / Plan 2: D203).
 
 Berechnet per 3D-Raytracing:
 - Optimalen Kippwinkel und Piston-Vorversatz (z0) der aeusseren Spiegelringe
 - Restaberration (RMS-Spotradius, max. Spotdurchmesser, Astigmatismus)
-- Vergleich zwischen sphaerischen (D114F900) und parabolischen (D114F450) Spiegeln
-- Schrittaufloesung und Hubbedarf fuer die 3-Punkt-Aktuatoren
+- Schrittaufloesung und Hubbedarf fuer die 3-Punkt-Aktuatoren (28BYJ-48 oder NEMA 17)
 """
 
 import argparse
@@ -49,7 +48,6 @@ def trace_ring_optimal(spec: MirrorSpec, ring_index: int, ring_radius_mm: float)
     if ring_radius_mm == 0.0:
         z_candidates = [0.0]
     else:
-        # Grober Bereich rund um den sphaerischen/parabolischen Sagitta-Wert
         z_est = (ring_radius_mm ** 2) / (2.0 * F)
         z_candidates = [z_est + i * 0.25 for i in range(-60, 61)]
 
@@ -60,7 +58,6 @@ def trace_ring_optimal(spec: MirrorSpec, ring_index: int, ring_radius_mm: float)
         dist = math.hypot(dx, dz)
         rx, rz = dx / dist, dz / dist
 
-        # Normalenvektor halbiert Einfallsvektor (0,0,1) und Reflexionsvektor (rx,0,rz)
         nx, nz = rx, 1.0 + rz
         n_len = math.hypot(nx, nz)
         nx, nz = nx / n_len, nz / n_len
@@ -83,7 +80,6 @@ def trace_ring_optimal(spec: MirrorSpec, ring_index: int, ring_radius_mm: float)
                 ln_len = math.sqrt(dw_du * dw_du + dw_dv * dw_dv + 1.0)
                 lnx, lny, lnz = -dw_du / ln_len, -dw_dv / ln_len, 1.0 / ln_len
 
-                # Globale Position und Normale
                 px = ring_radius_mm + u * nz + w * nx
                 py = v
                 pz = z0 - u * nx + w * nz
@@ -92,7 +88,6 @@ def trace_ring_optimal(spec: MirrorSpec, ring_index: int, ring_radius_mm: float)
                 gny = lny
                 gnz = -lnx * nx + lnz * nz
 
-                # Einfallender Strahl d = (0, 0, -1)
                 dot = -gnz
                 refx = -2.0 * dot * gnx
                 refy = -2.0 * dot * gny
@@ -141,32 +136,52 @@ def print_kinematics(mount_radius_mm: float, pitch_mm: float, steps_per_rev: int
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Optik- und Kinematik-Analyse fuer Hex-Spiegelteleskop")
-    parser.add_argument("--pitch-ring", type=float, default=128.0, help="Mittenabstand Ring 1 in mm (Standard: 128)")
+    parser.add_argument(
+        "--preset",
+        choices=["d114", "d203"],
+        default="d114",
+        help="Preset: d114 (Plan 1: 7x D114F900) oder d203 (Plan 2: 7x D203F1600 + NEMA 17)",
+    )
     parser.add_argument("--mirrors", type=int, choices=[7, 19], default=7, help="Anzahl Spiegel (7 oder 19)")
-    parser.add_argument("--mount-radius", type=float, default=45.0, help="Radius der 3-Punkt-Aufhaengung in mm")
-    parser.add_argument("--screw-pitch", type=float, default=0.5, help="Gewindesteigung in mm (M3=0.5, M4=0.7)")
-    parser.add_argument("--steps-per-rev", type=int, default=4096, help="Schritte/Umdrehung (28BYJ-48 Halbschritt=4096)")
     args = parser.parse_args()
 
-    specs = [
-        MirrorSpec("D114F900 Sphaerisch (empfohlen)", 114.0, 900.0, 0.0),
-        MirrorSpec("D114F450 Parabolisch (Vergleich)", 114.0, 450.0, -1.0),
-    ]
+    if args.preset == "d114":
+        mirror_dia = 114.0
+        ring_pitch = 128.0
+        mount_radius = 45.0
+        screw_pitch = 0.5
+        steps_per_rev = 4096
+        ref_focal = 900.0
+        specs = [
+            MirrorSpec("D114F900 Sphaerisch (Plan 1 empfohlen)", 114.0, 900.0, 0.0),
+            MirrorSpec("D114F450 Parabolisch (Vergleich)", 114.0, 450.0, -1.0),
+        ]
+    else:
+        mirror_dia = 203.0
+        ring_pitch = 222.0
+        mount_radius = 72.0
+        screw_pitch = 1.0
+        steps_per_rev = 3200  # NEMA 17 bei 1/16 Mikroschritt
+        ref_focal = 1600.0
+        specs = [
+            MirrorSpec("D203F1600 Sphaerisch (Plan 2 empfohlen)", 203.0, 1600.0, 0.0),
+            MirrorSpec("D203F750 Sphaerisch (Alibaba-Vergleich)", 203.0, 750.0, 0.0),
+        ]
 
-    ring_radii = [(0, 0.0), (1, args.pitch_ring)]
+    ring_radii = [(0, 0.0), (1, ring_pitch)]
     if args.mirrors == 19:
-        ring_radii.append((2, args.pitch_ring * math.sqrt(3.0)))
-        ring_radii.append((3, args.pitch_ring * 2.0))
+        ring_radii.append((2, ring_pitch * math.sqrt(3.0)))
+        ring_radii.append((3, ring_pitch * 2.0))
 
-    area_1 = math.pi * (114.0 / 2.0) ** 2
+    area_1 = math.pi * (mirror_dia / 2.0) ** 2
     area_n = args.mirrors * area_1
     eq_dia = 2.0 * math.sqrt(area_n / math.pi)
-    outer_dia = 2.0 * ring_radii[-1][1] + 114.0
+    outer_dia = 2.0 * ring_radii[-1][1] + mirror_dia
 
-    print(f"=== Array-Geometrie ({args.mirrors} x 114 mm Spiegel, Abstand {args.pitch_ring:.0f} mm) ===")
+    print(f"=== Preset {args.preset.upper()}: {args.mirrors} x {mirror_dia:.0f} mm Spiegel (Abstand {ring_pitch:.0f} mm) ===")
     print(f"Lichtsammelflaeche         : {area_n / 100.0:.1f} cm^2 (aequivalent zu D = {eq_dia:.1f} mm Einzelspiegel)")
     print(f"Aeusserer Spiegeldurchm.   : {outer_dia:.1f} mm")
-    print(f"Benoetigte Aktuatoren      : {args.mirrors * 3} Motoren ({args.mirrors * 3 * 4} Spulen-Kanaele)")
+    print(f"Benoetigte Aktuatoren      : {args.mirrors * 3} Motoren")
 
     for spec in specs:
         print(f"\n=== {spec.name} (D={spec.diameter_mm:.0f} mm, F={spec.focal_length_mm:.0f} mm) ===")
@@ -180,7 +195,7 @@ def main() -> None:
                 f"Airy={res.airy_dia_um:4.1f} um ({res.airy_arcsec:4.2f}\")"
             )
 
-    print_kinematics(args.mount_radius, args.screw_pitch, args.steps_per_rev, 900.0)
+    print_kinematics(mount_radius, screw_pitch, steps_per_rev, ref_focal)
 
 
 if __name__ == "__main__":

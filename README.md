@@ -1,10 +1,15 @@
-# Hex7 DIY-Teleskop — JWST-inspiriertes 7-Spiegel-Array (3D-Druck)
+# Hex7 DIY-Teleskop — JWST-inspiriertes 7-Spiegel-Array (Plan 1: D114 & Plan 2: D203)
 
-Machbarkeitsplan, Stückliste (BOM), parametrische 3D-Druckdateien (`OpenSCAD`), Optik-Simulator (`Python`) und Motor-Firmware (`ESP32`) für ein aktiv gesteuertes, segmentiertes 7-Spiegel-Teleskop auf Basis der günstigen **114-mm-Newton-Spiegel** (eBay-Angebot `144600006726`, SKYOPTIKST, 29,99 €/Stück).
+Dieses Repository enthält **zwei vollständige Baupläne** für ein aktiv gesteuertes, segmentiertes 7-Spiegel-Teleskop (je 3 motorisierte Punkte pro Spiegel) inklusive Stücklisten (`BOM`), parametrischer `OpenSCAD`-Modelle, 3D-Raytracing-Skript (`Python`) und `ESP32`-Firmware:
+
+| Plan | Spiegel (7×) | Äq. Öffnung | Größe / Gewicht | Chassis & Antriebe | Budget ca. | Details |
+|---|---|---:|---|---|---:|---|
+| **Plan 1: Hex7-114 (Kompakt)** | `D114F900` sphärisch (eBay `144600006726`, 29,99 €) | **302 mm (12")** | `37 cm × 0,92 m`, ~6 kg | 100 % 3D-Druck + `21× 28BYJ-48` *(opt. NEMA 17)* | **~484 €** | Unten + [`BOM.md`](BOM.md) |
+| **Plan 2: Hex7-203 (Groß)** | `D203F1600` sphärisch (eBay `800420732685`, 139,00 €) | **537 mm (21")** | `68 cm × 1,65 m`, ~25 kg | 30×30 Alu-Rahmen + `21× NEMA 17` + M6 | **~1.530 €** | [`plans/plan_d203_f1600_nema17.md`](plans/plan_d203_f1600_nema17.md) + [`plans/BOM_d203_nema17.md`](plans/BOM_d203_nema17.md) |
 
 ---
 
-## 1. Machbarkeitsanalyse: Ist das möglich?
+## Plan 1 (`7× D114F900`): Machbarkeitsanalyse — Ist das möglich?
 
 **Kurzantwort: Ja — als aktives Lichtsammler-, Photometrie-, Spektroskopie- und Selbst-Kollimations-Teleskop funktioniert es sehr gut.** Für scharfe Planeten-/Deep-Sky-Astrofotografie auf 12-Zoll-Niveau gibt es jedoch **zwei harte physikalische Grenzen**, die man vor dem Kauf kennen muss.
 
@@ -96,7 +101,17 @@ Bei `370 mm` Außendurchmesser und `900 mm` Brennweite entsteht ein sehr steiler
 
 ## 5. Dateien im Projekt
 
-- `BOM.md` / `bom.csv` — Vollständige Stückliste mit Mengen, Maßen und realistischen Preisen
-- `cad/hex7_telescope.scad` — Parametrisches 3D-Druckmodell (alle 5 Druckteile + Gesamtansicht)
-- `scripts/optics_and_kinematics.py` — 3D-Raytracing- & Aktuator-Rechner (`python3 scripts/optics_and_kinematics.py --mirrors 7`)
-- `firmware/mirror_array_esp32/mirror_array_esp32.ino` — ESP32-Firmware für alle 21 Motoren mit Backlash-Kompensation
+### Plan 1 — Kompakt (`7× D114F900`, 3D-Druck, `28BYJ-48`)
+- `README.md` — Plan 1 (Machbarkeit, Optik-Werte, Bauanleitung)
+- `BOM.md` & `bom.csv` — Stückliste Plan 1 (~484 €)
+- `cad/hex7_telescope.scad` — Parametrisches OpenSCAD-Modell für `D114F900`
+- `firmware/mirror_array_esp32/mirror_array_esp32.ino` — ESP32-Firmware für `21× 28BYJ-48` über `6× MCP23017`
+
+### Plan 2 — Groß (`7× D203F1600`, 30×30 Alu-Rahmen, `21× NEMA 17`)
+- `plans/plan_d203_f1600_nema17.md` — Vollständiger Plan 2 inkl. Direktvergleich & 6-Schritte-Anleitung
+- `plans/BOM_d203_nema17.md` & `plans/bom_d203_nema17.csv` — Stückliste Plan 2 (~1.530 €)
+- `cad/hex7_d203_nema17.scad` — Parametrisches OpenSCAD-Modell (`D203F1600`, `NEMA 17`, `3,99°`-Keile, 3-teilige Zelle)
+- `firmware/nema17_shared_step_esp32/nema17_shared_step_esp32.ino` — ESP32-Firmware für `21× NEMA 17` (Shared `STEP`/`DIR` + `2× MCP23017`, auch optional für Plan 1 nutzbar)
+
+### Gemeinsame Werkzeuge
+- `scripts/optics_and_kinematics.py` — 3D-Raytracing- & Aktuator-Rechner (`--preset d114` oder `--preset d203`)
