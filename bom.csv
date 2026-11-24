@@ -1,0 +1,17 @@
+pos,kategorie,bauteil,menge,spezifikation,einzelpreis_eur,summe_eur
+1.1,Optik,Hauptspiegel-Set D114F900 (eBay 144600006726),7,"SKYOPTIKST sphaerisch D=114mm F=900mm inkl. Fangspiegel",29.99,209.93
+1.2,Optik,Neutrales Aquarien-Silikon,1,"Neutralvernetzend/essigfrei fuer spannungsfreie 3-Punkt-Verklebung",8.00,8.00
+2.1,Antrieb,Schrittmotor 28BYJ-48 (5V) + ULN2003 Treiber,21,"4096 Halbschritte/U, 5er-Packs inkl. Ersatz kaufen",2.00,42.00
+2.2,Antrieb,Wellenkupplung 5mm auf 3mm (Alu starr),21,"Verbindung Motorwelle auf M3-Gewindestange",0.80,16.80
+2.3,Antrieb,Gewindestange M3 Edelstahl A2 (1m),2,"Ablängen auf 21x 50mm (Steigung 0.5mm)",2.50,5.00
+2.4,Antrieb,Messing-Sechskantmutter M3,30,"Reibungsarm fuer 3D-gedruckte Laufmutter",0.15,4.50
+2.5,Antrieb,Zugfedern 0.6x6x25mm,25,"3x pro Spiegel fuer spielfreie Vorspannung",0.40,10.00
+2.6,Antrieb,Unterlegscheiben DIN 9021 M4 (10mm),10,"Plan-Auflage fuer 3. Maxwell-Kinematikpunkt",0.10,1.00
+3.1,Elektronik,ESP32 DevKit Mikrocontroller,1,"I2C-Master + USB-Serial fuer Auto-Alignment",7.00,7.00
+3.2,Elektronik,MCP23017 16-Bit I2C GPIO-Expander,6,"Adressen 0x20-0x25 = 96 GPIOs (4 Motoren/Chip)",2.50,15.00
+3.3,Elektronik,Schaltnetzteil 5V 3A,1,"Sequenzieller Betrieb (max. 1-3 Motoren aktiv)",10.00,10.00
+3.4,Elektronik,Lochrasterplatine + Dupont-Kabel + 4.7k Pullups,1,"Verteilerboard unter dem center_hub",12.00,12.00
+4.1,Struktur,Filament PETG/ASA schwarz matt (1kg Spule),2,"Waermebestaendig, 4 Perimeter, 30% Gyroid",20.00,40.00
+4.2,Struktur,Aluminiumrohr 16x1mm (1000mm),6,"6x Truss-Streben zwischen Chassis und Fokusring",6.00,36.00
+4.3,Struktur,Schraubenset M3/M4 + Stoppmuttern,1,"42x M3x10, 12x M4x20, M4 Muttern",12.00,12.00
+4.4,Empfaenger,Prime-Focus-Kamera (SVBONY SV105 oder RPi HQ Cam),1,"Ohne Objektiv bei F=900mm fuer Live-Feedback",55.00,55.00
