@@ -113,5 +113,10 @@ Bei `370 mm` Außendurchmesser und `900 mm` Brennweite entsteht ein sehr steiler
 - `cad/hex7_d203_nema17.scad` — Parametrisches OpenSCAD-Modell (`D203F1600`, `NEMA 17`, `3,99°`-Keile, 3-teilige Zelle)
 - `firmware/nema17_shared_step_esp32/nema17_shared_step_esp32.ino` — ESP32-Firmware für `21× NEMA 17` (Shared `STEP`/`DIR` + `2× MCP23017`, auch optional für Plan 1 nutzbar)
 
+### GoTo-Montierung mit automatischer Nachführung (`OnStepX` Alt-Az)
+- `plans/goto_mount_onstepx.md` — Kompletter Bauplan & BOM für beide Pläne (~135 € für Plan 1 / ~215 € für Plan 2)
+- `firmware/onstepx_goto/Config_Plan1_D114.h` & `Config_Plan2_D203.h` — Fertige `OnStepX`-Konfigurationen (`FYSETC E4` + WLAN + SkySafari/Stellarium)
+- `cad/goto_gt2_drive_brackets.scad` — Parametrische OpenSCAD-Antriebshalter für GT2-Riemen & Planetengetriebe
+
 ### Gemeinsame Werkzeuge
 - `scripts/optics_and_kinematics.py` — 3D-Raytracing- & Aktuator-Rechner (`--preset d114` oder `--preset d203`)
