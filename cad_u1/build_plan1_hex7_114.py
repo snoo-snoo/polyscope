@@ -90,6 +90,7 @@ MOTOR_ECCENTRIC = 8.0         # 28BYJ-48 shaft eccentricity
 M3_HOLE = 3.35
 M3_INSERT_HOLE = 4.60         # Standard M3x5.7 brass heat-set insert (Ruthex / CNCKitchen)
 M3_INSERT_DEPTH = 6.50        # Stepped blind pocket depth (leaves 3.5 mm solid bridge in 10 mm deck)
+SPINDLE_BORE_D = 13.60        # Clears Ø 12.0 mm rigid 3->5 mm aluminum coupling (QUARKZMAN) with 0.8 mm radial air gap
 M4_HOLE = 4.35
 M4_NUT_CIRC_D = 8.20          # M4 hex nut across-corners (7.66 mm) + press clearance
 M3_NUT_CIRC_D = 6.55          # M3 hex nut across-corners (6.08 mm) + press clearance
@@ -153,26 +154,27 @@ def _make_arrow_solid(
     return Pos(cx, cy, 0.0) * Rot(0, 0, angle_deg) * bp.part
 
 
-def _make_anti_rotation_towers(z_deck: float, height: float = 15.0) -> Solid:
+def _make_anti_rotation_towers(z_deck: float, height: float = 22.0) -> Solid:
     """
     3x slotted anti-rotation guide towers on the deck at MOUNT_RADIUS (0, 120, 240 deg).
-    Positioned radially outward from the spindle bore so the actuator_nut wing (3.6 mm wide)
-    slides smoothly inside a 4.2 mm channel with zero rotation!
+    Positioned radially outward from the Ø 13.6 mm coupling bore (clears Ø 12 mm QUARKZMAN
+    L=20 mm rigid coupling with ~2.0 mm radial margin!) so the actuator_nut wing (3.6 mm wide,
+    12.2 mm reach) slides smoothly inside a 4.2 mm channel with zero rotation across full travel!
     """
     solids: list[Solid] = []
     for a in (0.0, 120.0, 240.0):
-        # Place two parallel guide rails flanking the radial wing (nut wing extends to +10.4 mm -> back wall at +11.4 mm!)
+        # Two parallel guide rails flanking the radial wing (inner edge at +7.7 mm -> clears Ø12 mm coupling!)
         for side_y in (-3.3, 3.3):
             with BuildPart() as rail:
                 with BuildSketch(Plane.XY.offset(z_deck)):
-                    with Locations((MOUNT_RADIUS + 9.2, side_y)):
+                    with Locations((MOUNT_RADIUS + 11.0, side_y)):
                         RectangleRounded(6.6, 2.4, 0.6)
                 extrude(amount=height)
             solids.append(Rot(0, 0, a) * rail.part)
-        # Back bridge connecting the two rails into a U-channel (inner face at MOUNT_RADIUS + 11.4 mm -> 1.0 mm clear!)
+        # Back bridge connecting the two rails into a U-channel (inner face at MOUNT_RADIUS + 13.2 mm -> 1.0 mm clear!)
         with BuildPart() as bridge:
             with BuildSketch(Plane.XY.offset(z_deck)):
-                with Locations((MOUNT_RADIUS + 12.5, 0.0)):
+                with Locations((MOUNT_RADIUS + 14.3, 0.0)):
                     RectangleRounded(2.2, 9.0, 0.6)
             extrude(amount=height)
         solids.append(Rot(0, 0, a) * bridge.part)
@@ -202,10 +204,10 @@ def _cut_actuator_deck_holes(
             for a in (0.0, 120.0, 240.0):
                 rad = math.radians(a)
                 ca, sa = math.cos(rad), math.sin(rad)
-                # Spindle bore
+                # Spindle / Ø12mm coupling clearance bore
                 sx, sy = MOUNT_RADIUS * ca, MOUNT_RADIUS * sa
                 with Locations((sx, sy)):
-                    Circle(10.8 / 2.0)
+                    Circle(SPINDLE_BORE_D / 2.0)
                 # Motor tab M3 through-clearance bores (8 mm inward, +/- 17.5 mm tangential)
                 for ty in (-MOTOR_TAB_DIST / 2.0, MOTOR_TAB_DIST / 2.0):
                     mx = (MOUNT_RADIUS - MOTOR_ECCENTRIC) * ca - ty * sa
@@ -262,8 +264,8 @@ def build_center_hub() -> dict[str, Shape]:
     for fl in flanges:
         body = body + fl
 
-    # Add integrated anti-rotation guide towers on top of the deck
-    body = body + _make_anti_rotation_towers(BASE_THICK, height=15.0)
+    # Add integrated anti-rotation guide towers on top of the deck (22 mm tall for L=20 mm coupling)
+    body = body + _make_anti_rotation_towers(BASE_THICK, height=22.0)
     body = _cut_actuator_deck_holes(body, BASE_THICK, cut_depth=BASE_THICK + 2.0)
 
     # Cut M4 bolt holes + underside captive M4 hex nut pockets on all 6 flanges
@@ -296,14 +298,14 @@ def build_center_hub() -> dict[str, Shape]:
         extrude(amount=INLAY_D)
     gold_inlay = gold_bp.part & body  # Clip strictly inside body
 
-    # T3 Silver: Spindle collar rings around the 3 actuator bores
+    # T3 Silver: Spindle collar rings around the 3 actuator bores (frames Ø 13.6 mm coupling bore)
     with BuildPart() as silver_bp:
         with BuildSketch(Plane.XY.offset(BASE_THICK - INLAY_D)):
             for a in (0.0, 120.0, 240.0):
                 rad = math.radians(a)
                 with Locations((MOUNT_RADIUS * math.cos(rad), MOUNT_RADIUS * math.sin(rad))):
-                    Circle(7.4)
-                    Circle(5.5, mode=Mode.SUBTRACT)
+                    Circle(9.0)
+                    Circle(7.0, mode=Mode.SUBTRACT)
         extrude(amount=INLAY_D)
     silver_inlay = silver_bp.part & body
 
@@ -361,8 +363,8 @@ def build_outer_pod() -> dict[str, Shape]:
         extrude(amount=26.0)  # Stops cleanly at z_local = 0.0 -> deck stays 10.0 mm thick!
     tilted_wedge = tilted_wedge - (tilt_tf * under_pocket_local.part)
 
-    # Anti-rotation towers in tilted local coordinates
-    tilted_towers = tilt_tf * _make_anti_rotation_towers(BASE_THICK, height=15.0)
+    # Anti-rotation towers in tilted local coordinates (22 mm tall for L=20 mm coupling)
+    tilted_towers = tilt_tf * _make_anti_rotation_towers(BASE_THICK, height=22.0)
     body = tilted_wedge + tilted_towers
 
     # Cut actuator holes perpendicular to the tilted deck (with underside M3 heat-set insert pockets)
@@ -373,7 +375,7 @@ def build_outer_pod() -> dict[str, Shape]:
                 rad = math.radians(a)
                 ca, sa = math.cos(rad), math.sin(rad)
                 with Locations((MOUNT_RADIUS * ca, MOUNT_RADIUS * sa)):
-                    Circle(10.8 / 2.0)
+                    Circle(SPINDLE_BORE_D / 2.0)
                 for ty in (-MOTOR_TAB_DIST / 2.0, MOTOR_TAB_DIST / 2.0):
                     mx = (MOUNT_RADIUS - MOTOR_ECCENTRIC) * ca - ty * sa
                     my = (MOUNT_RADIUS - MOTOR_ECCENTRIC) * sa + ty * ca
@@ -498,8 +500,8 @@ def build_outer_pod() -> dict[str, Shape]:
             for a in (0.0, 120.0, 240.0):
                 rad = math.radians(a)
                 with Locations((MOUNT_RADIUS * math.cos(rad), MOUNT_RADIUS * math.sin(rad))):
-                    Circle(7.4)
-                    Circle(5.5, mode=Mode.SUBTRACT)
+                    Circle(9.0)
+                    Circle(7.0, mode=Mode.SUBTRACT)
         extrude(amount=INLAY_D)
     # Also silver top ring on truss socket (Z = 31.4..32.0)
     with BuildPart() as silver_truss:
@@ -685,9 +687,9 @@ def build_actuator_nut_m3() -> dict[str, Shape]:
     with BuildPart() as body_bp:
         with BuildSketch():
             Circle(5.0)
-            # Anti-rotation guide wing extending in +X (width 3.6 mm, length 10.5 mm from center)
-            with Locations((5.2, 0.0)):
-                RectangleRounded(10.4, 3.6, 0.5)
+            # Anti-rotation guide wing extending in +X (width 3.6 mm, length 12.2 mm -> 1.0 mm clear of back wall at +13.2!)
+            with Locations((6.1, 0.0)):
+                RectangleRounded(12.2, 3.6, 0.5)
         extrude(amount=10.0)
     nut_body = body_bp.part
 
@@ -1156,9 +1158,9 @@ def build_all_plan1() -> dict:
     chassis_children: list[Shape] = []
     # Center Hub at origin
     chassis_children.extend(center_hub.values())
-    # Center 3x Actuator Nuts seated at Z = BASE_THICK + 6.0 mm (mid-travel!)
-    nut_z = BASE_THICK + 6.0
-    cell_z = nut_z + 13.0  # Dome tip is at nut_z + 13.0 -> seats cleanly in Maxwell sockets!
+    # Center 3x Actuator Nuts seated at Z = BASE_THICK + 12.0 mm (right above L=20mm coupling, mid-travel!)
+    nut_z = BASE_THICK + 12.0
+    cell_z = nut_z + 13.5  # Dome tip is at nut_z + 13.2 -> seats cleanly in Maxwell sockets above 22 mm towers!
     for a in (0.0, 120.0, 240.0):
         ntf = Rot(0, 0, a) * Pos(MOUNT_RADIUS, 0.0, nut_z)
         for shp in nut_m3.values():
@@ -1284,9 +1286,9 @@ if __name__ == "__main__" or "build123d" in globals():
     for _s in _pod.values():
         _pair_children.append(_ring_tf * _s)
     for _a in (0.0, 120.0, 240.0):
-        _ntf = Rot(0, 0, _a) * Pos(MOUNT_RADIUS, 0.0, BASE_THICK + 6.0)
+        _ntf = Rot(0, 0, _a) * Pos(MOUNT_RADIUS, 0.0, BASE_THICK + 12.0)
         for _s in _nut.values():
             _pair_children.append(_ntf * _s)
     for _s in _cell0.values():
-        _pair_children.append(Pos(0.0, 0.0, BASE_THICK + 19.0) * _s)
+        _pair_children.append(Pos(0.0, 0.0, BASE_THICK + 25.5) * _s)
     result = Compound(label="Hex7_114_Mated_Verification_Pair", children=_pair_children)

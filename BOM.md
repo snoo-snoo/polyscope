@@ -16,7 +16,7 @@ Geschätztes Gesamtbudget für einen funktionsfähigen 7-Spiegel-Aufbau inkl. Mo
 | Pos. | Bauteil | Menge | Spezifikation / Hinweis | Einzelpreis ca. | Summe ca. |
 |---:|---|---:|---|---:|---:|
 | 2.1 | Schrittmotor `28BYJ-48` (5V) + `ULN2003` Treiber | 21 | Im 5er-Pack ca. 9–10 € (5 Packs = 25 Stk., 4 Ersatz!) | 2,00 € | 42,00 € |
-| 2.2 | Wellenkupplung `5 mm -> 3 mm` (starr, Alu) | 21 | Verbindet 5-mm-Motorwelle (abgeflacht) mit M3-Spindel | 0,80 € | 16,80 € |
+| 2.2 | Wellenkupplung `3 mm → 5 mm` starr, Alu (`Ø 12 × 20 mm`, z. B. QUARKZMAN `B0D458F6SL`, 2× 12er-Pack) | 21 (24) | Verbindet 5-mm-Motorwelle mit M3-Spindel; Spindelbohrungen im CAD sind auf `Ø 13,6 mm` erweitert | 1,40 € | 30,00 € |
 | 2.3 | Gewindestange `M3` (Edelstahl A2, 1 m) | 2 | Auf je 50 mm ablängen (21× 50 mm = 1,05 m) | 2,50 € | 5,00 € |
 | 2.4 | Messing-Sechskantmuttern `M3` | 30 | Messing läuft auf Edelstahl-M3 deutlich geschmeidiger als Stahl-auf-Stahl | 0,15 € | 4,50 € |
 | 2.5 | Zugfedern (ca. `0,6 × 6 × 25 mm`, Ösen) | 25 | 3 pro Spiegel (21 benötigt + Reserve) für spielfreie Vorspannung | 0,40 € | 10,00 € |
