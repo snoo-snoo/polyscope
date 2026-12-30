@@ -1,122 +1,171 @@
-# Hex7 DIY-Teleskop — JWST-inspiriertes 7-Spiegel-Array (Plan 1: D114 & Plan 2: D203)
+# Hex7 (Polyscope) — JWST-Inspired 7-Mirror DIY Telescope
 
-Dieses Repository enthält **zwei vollständige Baupläne** für ein aktiv gesteuertes, segmentiertes 7-Spiegel-Teleskop (je 3 motorisierte Punkte pro Spiegel) inklusive Stücklisten (`BOM`), parametrischer `OpenSCAD`-Modelle, 3D-Raytracing-Skript (`Python`) und `ESP32`-Firmware:
+[![License: MIT / CC BY-SA 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY--SA%204.0-blue.svg)](LICENSE)
+[![3D Print: Snapmaker U1 4-Color PETG](https://img.shields.io/badge/3D%20Print-Snapmaker%20U1%204--Color%20PETG-orange.svg)](#snapmaker-u1-4-color-print-plates-plan-1)
+[![Blog Post](https://img.shields.io/badge/Blog-snoo.at-2ea44f.svg)](https://snoo.at/posts/hex7-jwst-diy-teleskop.html)
 
-| Plan | Spiegel (7×) | Äq. Öffnung | Größe / Gewicht | Chassis & Antriebe | Budget ca. | Details |
-|---|---|---:|---|---|---:|---|
-| **Plan 1: Hex7-114 (Kompakt)** | `D114F900` sphärisch (eBay `144600006726`, 29,99 €) | **302 mm (12")** | `37 cm × 0,92 m`, ~6 kg | 100 % 3D-Druck + `21× 28BYJ-48` *(opt. NEMA 17)* | **~484 €** | Unten + [`BOM.md`](BOM.md) |
-| **Plan 2: Hex7-203 (Groß)** | `D203F1600` sphärisch (eBay `800420732685`, 139,00 €) | **537 mm (21")** | `68 cm × 1,65 m`, ~25 kg | 30×30 Alu-Rahmen + `21× NEMA 17` + M6 | **~1.530 €** | [`plans/plan_d203_f1600_nema17.md`](plans/plan_d203_f1600_nema17.md) + [`plans/BOM_d203_nema17.md`](plans/BOM_d203_nema17.md) |
+An open-source, actively collimating **7-mirror honeycomb telescope** inspired by the James Webb Space Telescope (JWST) — designed from first-principles 3D raytracing (`Python`) to collision-free parametric **Build123d / OpenCASCADE B-Rep CAD**, **4-color Snapmaker U1 `.3mf` print plates**, **ESP32 / Olimex ESP32-POE-ISO** 21-axis actuator firmware, and an **OnStepX Alt-Az Dobson GoTo mount**.
 
----
+> **Full German build & engineering write-up:** [snoo.at/posts/hex7-jwst-diy-teleskop.html](https://snoo.at/posts/hex7-jwst-diy-teleskop.html)
 
-## Plan 1 (`7× D114F900`): Machbarkeitsanalyse — Ist das möglich?
+<p align="center">
+  <img src="docs/images/07-dobson-goto-dark.jpg" alt="Hex7-114 on Aerospace Gray/Black Alt-Az Dobson GoTo Mount" width="88%">
+</p>
 
-**Kurzantwort: Ja — als aktives Lichtsammler-, Photometrie-, Spektroskopie- und Selbst-Kollimations-Teleskop funktioniert es sehr gut.** Für scharfe Planeten-/Deep-Sky-Astrofotografie auf 12-Zoll-Niveau gibt es jedoch **zwei harte physikalische Grenzen**, die man vor dem Kauf kennen muss.
-
-### Welche eBay-Variante wählen?
-Im verlinkten Angebot `144600006726` gibt es zwei Varianten:
-- **`D114F900` (sphärisch, f/7,9, inkl. 25×35 mm Fangspiegel) — UNBEDINGT DIESE NEHMEN!**
-- **`D114F450` (parabolisch, f/3,95) — NICHT für das Direkt-Kipp-Array geeignet.** Durch die halbe Brennweite verdoppelt sich der Kippwinkel der äußeren Spiegel auf **8,27°**, wodurch Astigmatismus und Koma rund **4× schlimmer** werden (2,35 mm großer Unschärfefleck statt 0,60 mm).
-
-### Exakte 3D-Raytracing-Ergebnisse (`scripts/optics_and_kinematics.py`)
-
-Bei 7 Spiegeln im Wabenmuster (1 Mitte + 6 Ring, Mittenabstand `r = 128 mm`, Außendurchmesser `370 mm`, äquivalente Lichtsammelfläche wie ein **301,6 mm / ~12"-Einzelspiegel**):
-
-| Konfiguration | Ring / Radius | Optimaler Kippwinkel | Piston-Vorversatz `z0` | RMS-Spotradius | Max. Spot-Durchmesser | Einzelspiegel Airy-Scheibchen |
-|---|---|---:|---:|---:|---:|---:|
-| **D114F900 sphärisch (empfohlen)** | Mitte (`r = 0 mm`) | `0,00°` | `0,0 mm` | `13,9 µm` (`3,2"`) | `57 µm` (`13,1"`) | `10,6 µm` (`2,43"`) |
-| **D114F900 sphärisch (empfohlen)** | 6× Ring (`r = 128 mm`) | `4,09°` | `+9,4 mm` | `115,3 µm` (`26,4"`) | `595 µm` (`136"`) | `10,6 µm` (`2,43"`) |
-| D114F450 parabolisch (Vergleich) | Mitte (`r = 0 mm`) | `0,00°` | `0,0 mm` | `0,0 µm` (`0,0"`) | `0 µm` (`0,0"`) | `5,3 µm` (`2,43"`) |
-| D114F450 parabolisch (Vergleich) | 6× Ring (`r = 128 mm`) | `8,27°` | `+19,0 mm` | `482,2 µm` (`221"`) | `2350 µm` (`1077"`) | `5,3 µm` (`2,43"`) |
-
-### Was funktioniert — und was nicht?
-1. **Funktioniert sehr gut:**
-   - **7× Lichtsammelfläche** (`714,5 cm²`, entspricht 302 mm Öffnung) auf einen gemeinsamen Empfänger bei `F = 900 mm`.
-   - **Automatische Selbst-Ausrichtung** aller 7 Spiegel auf einen Zielpunkt per Kamera-Feedback (exakt wie beim Deployment des JWST).
-   - **Praxistaugliche Anwendungen:** Photometrie (Helligkeitsmessungen, Exoplaneten-Transits, veränderliche Sterne), Faser-Spektroskopie, Cherenkov-/Lichtfluss-Messung, Bildungs-/Demonstrator-Projekt und Mond-/Übersichtsbeobachtung mit reduzierter Schärfe.
-2. **Physikalische Grenzen:**
-   - **Off-Axis-Astigmatismus:** Das echte JWST besteht aus 18 asymmetrisch geschliffenen Off-Axis-Paraboloid-Segmenten. Runde Standardspiegel, die um `4,09°` nach innen gekippt werden, erzeugen Astigmatismus/Koma (~0,6 mm Fleck pro äußerem Spiegel). Für hochauflösende Planetenfotografie ist das nicht scharf genug.
-   - **Kein kohärentes Phasing:** Für die Beugungsauflösung eines 370-mm-Spiegels müssten alle 7 Spiegel auf **< 50 Nanometer** (`0,00005 mm`) stabilisiert werden. Im 3D-Druck (Wärmeausdehnung ~20–60 µm pro °C) ist das ausgeschlossen — die 7 Bilder addieren sich **inkohärent**.
-   - **Warum 7 Spiegel statt 19?** Bei 19 Spiegeln steigt der äußere Kippwinkel auf `8,27°` (RMS `439 µm`, 1,8 mm Fleck), die Spiegelkosten auf ~570 € und der Motorbedarf auf **57 Motoren** (228 Spulenkanäle). **7 Spiegel sind der klare Sweetspot.**
-   - **Alternative für echte Schärfe ("MMT-Prinzip"):** Wenn du irgendwann echte, scharfe Astrofotografie aus mehreren Einzelspiegeln willst, dürfen die 6 äußeren Spiegel **nicht gekippt** werden (0° Winkel). Jeder Spiegel schaut geradeaus und schickt sein Licht über den eigenen kleinen Fangspiegel (die im D114F900-Set bereits beiliegen!) auf einen zentralen 6-flächigen Pyramidenspiegel. Deutlich komplexer zu justieren, aber optisch frei von Off-Axis-Astigmatismus.
+> ⚠️ **CRITICAL SOLAR SAFETY WARNING:** **NEVER** point this telescope at or near the Sun without certified **Baader AstroSolar ND 5.0** filters securely mounted over **all 7 mirrors**. Focused sunlight from 714 cm² (Plan 1) to 2,266 cm² (Plan 2, >200 W at focus) will instantly destroy the camera and cause immediate, permanent blindness.
 
 ---
 
-## 2. Empfänger vorne: Kamera direkt im Primärfokus statt Fangspiegel
+## Overview: Plan 1 (`Hex7-114`) vs. Plan 2 (`Hex7-203`)
 
-Bei `370 mm` Außendurchmesser und `900 mm` Brennweite entsteht ein sehr steiler Lichtkegel (`f/2,43`).
-- Ein seitlicher Newton-Fangspiegel bräuchte mindestens **85–90 mm kleine Achse** (der mitgelieferte 25-mm-Fangspiegel ist viel zu klein!) und würde fast den gesamten mittleren 114-mm-Spiegel abschatten.
-- **Bessere Lösung:** Eine kompakte **Prime-Focus-Kamera** (z. B. *Raspberry Pi HQ Camera IMX477* oder eine USB-Astrokamera wie *SVBONY SV105 / IMX290*, Gehäuse-Durchmesser ~55 mm) direkt vorne in der 3-Arm-Spinne bei `Z = 900 mm`.
-  - Schattet nur ca. `3,5 %` der Gesamtfläche ab.
-  - Liefert direkt das Live-Bild für die automatische 7-Spiegel-Ausrichtung!
+This repository contains **two complete, verified builds** plus an **OnStepX Alt-Az GoTo mount**:
 
----
-
-## 3. Antrieb: Kleine Schrittmotoren statt Hydraulik
-
-| Kriterium | 21× Schrittmotor `28BYJ-48` + M3-Gewinde (Empfohlen) | Miniatur-Hydraulik (Spritzen / Schläuche) |
+| Feature | Plan 1: `Hex7-114` (Compact — Recommended) | Plan 2: `Hex7-203` (Large) |
 |---|---|---|
-| **Auflösung** | **0,122 µm/Halbschritt** = `0,75"` Strahlversatz (`3,3 µm` im Fokus) | Schlecht reproduzierbar (Hysterese, Luftblasen) |
-| **Thermische Drift** | Minimal (selbsthemmendes M3-Gewinde, Spulen stromlos!) | Hoch (Ausdehnung der Flüssigkeit drückt Spiegel weg) |
-| **Optik-Sicherheit** | Trocken, sauber | Leckage-Risiko direkt unter den Aluminium-Spiegeln |
-| **Kosten (21 Achsen)** | **~40–45 €** inkl. ULN2003-Treiber | ~120–250 € (Pumpen/Servos/Ventile/Schläuche) |
-
-### Mechanik-Trick für hohe Präzision im 3D-Druck
-1. **Vorgewinkelte Basisplatte:** In `cad/hex7_telescope.scad` sind die 6 äußeren Spiegel-Pods bereits um **`4,09°` vorgewinkelt** und um **`+9,5 mm` vorgezogen**. Die Aktuatoren brauchen dadurch nur noch ca. `±2°` Feinjustage + `±5 mm` Fokus-Hub (~15 mm Gesamthub).
-2. **Maxwell-Kinematik (3-Punkt-Aufhängung auf `R = 45 mm`):**
-   - Punkt 1: Kegelpfanne (fixiert X, Y, Z)
-   - Punkt 2: Radiale V-Nut (fixiert Tangentialbewegung + Z)
-   - Punkt 3: Ebene Stahlscheibe (fixiert nur Z)
-   - Drei **Zugfedern** (versetzt bei 60°/180°/300°) ziehen die Spiegelzelle dauerhaft spielfrei auf die drei M3-Kugelspindeln — kein Klemmen, kein Spiel!
-3. **Software-Backlash-Kompensation:** Das Getriebespiel des 28BYJ-48 (~4°) wird in `firmware/mirror_array_esp32/mirror_array_esp32.ino` eliminiert, indem jede Zielposition immer aus derselben Richtung (ziehend) angefahren wird. Nach jeder Fahrt werden alle Spulen abgeschaltet (kein Wärme-Flimmern).
+| **Mirrors (7×)** | `D114F900` spherical (`Ø 114 mm, F = 900 mm`) | `D203F1600` spherical (`Ø 203 mm, F = 1600 mm`) |
+| **Collecting Area** | **714.5 cm²** (equiv. **302 mm / 12"**) | **2,265.6 cm²** (equiv. **537 mm / 21.1"**) |
+| **Size / Weight** | `Ø 37 cm × 0.92 m`, ~6 kg | `Ø 68 cm × 1.65 m`, ~25 kg |
+| **Outer Ring Tilt / `z0`** | `4.09°` / `+9.40 mm` | `3.99°` / `+16.20 mm` |
+| **Outer Ring RMS Spot** | `115.3 µm` (`26.4"`) | `196.3 µm` (`25.3"`) |
+| **Chassis & Actuators** | 100% 3D-printed PETG + `21× 28BYJ-48` (M3) | 30×30 Alu frame + `21× NEMA 17` (M6) |
+| **Angular Step Resolution** | `0.75"` / half-step (`3.26 µm` focus) | `1.19"` / 1/16-step (`9.26 µm` focus) |
+| **OnStepX GoTo Drive** | 2-stage GT2 `103.1:1` (`2× NEMA 17`) | `NEMA 17 PG5` `203.4:1` (`10 mm` GT2) |
+| **Approx. Budget** | **~663 €** incl. GoTo & SV205 *(~484 € OTA only)* | **~1,530 €** *(+~215 € GoTo)* |
+| **BOM & Docs** | [`BOM.md`](BOM.md) · [`bom.csv`](bom.csv) | [`plans/plan_d203_f1600_nema17.md`](plans/plan_d203_f1600_nema17.md) · [`plans/BOM_d203_nema17.md`](plans/BOM_d203_nema17.md) |
 
 ---
 
-## 4. Kurze Bauanleitung (6 Schritte)
+## Gallery (Blender Cycles Renders from Verified B-Rep CAD)
 
-1. **Teile drucken (`cad/hex7_telescope.scad`):**
-   - Material: **PETG, ASA oder CF-PETG** (kein PLA — verzieht sich in der Sonne/Wärme!), 4 Perimeter, 30 % Gyroid-Infill.
-   - Druckliste (passt auf jedes 220×220 mm Bett): `1× center_hub`, `6× outer_pod`, `7× mirror_cell`, `21× actuator_nut`, `1× focus_spider`.
-2. **Aktuatoren & Basis montieren:**
-   - `1× center_hub` mit `6× outer_pod` über M4×20-Schrauben und selbstsichernde Muttern zu einem starren Waben-Chassis verschrauben.
-   - 21× `28BYJ-48` von unten anschrauben. M3-Gewindestangen (je ~50 mm lang) über 5→3 mm Wellenkupplungen verbinden, M3-Muttern in die `actuator_nut` einpressen und aufdrehen.
-3. **Spiegel einkleben (spannungsfrei!):**
-   - Jeden 114-mm-Spiegel **nicht festklemmen** (das verbiegt das Glas optisch!). Stattdessen mit **3 erbsengroßen Punkten neutralem Aquariensilikon** (auf 120°-Abstand, ~2 mm dick mit Zahnstocher-Abstandshaltern) in die `mirror_cell` kleben und 24 h aushärten lassen.
-   - Spiegelzellen auf die 3 Kugelköpfe auflegen und mit den 3 Zugfedern einhängen.
-4. **Truss-Rohre & Prime-Focus-Kamera montieren:**
-   - 6× 16-mm-Alu- oder Carbonrohre (~920 mm lang) verbinden die 6 äußeren Pods mit dem `focus_spider`-Ring.
-   - Kamera (ohne Objektiv!) zentral im `focus_spider` montieren, Sensorabstand zur Mitte von Spiegel #0 auf ca. `900 mm` justieren.
-5. **Elektronik verdrahten & Firmware flashen:**
-   - `6× MCP23017` an den I²C-Bus des ESP32 (`SDA=GPIO21`, `SCL=GPIO22`) hängen und über deren A0/A1/A2-Pins auf die Adressen `0x20` bis `0x25` codieren.
-   - Je 4 `ULN2003`-Treiberplatinen an einen `MCP23017` anschließen (Motor 0..20 → Chip `m/4`, Pins `4*(m%4)` bis `+3`).
-   - Gemeinsame `5V / 3A`-Versorgung an alle ULN2003-Boards (GND mit ESP32 verbinden!).
-   - `firmware/mirror_array_esp32/mirror_array_esp32.ino` auf den ESP32 flashen.
-6. **Automatische Ausrichtung (Closed-Loop wie beim JWST):**
-   - Teleskop auf einen hellen Stern oder eine weiße LED hinter einer 0,1-mm-Lochblende in ≥ 25 m Entfernung richten.
-   - **Identifikation (Wiggle-Test):** Skript/Benutzer fährt Spiegel `#m` um `TILT m 80 0` → Kamera erkennt, welcher der 7 Lichtpunkte wandert, und misst Richtung + Schrittfaktor.
-   - **Überlagerung:** Jeden Spiegel per `TILT` nacheinander ins Fadenkreuz `(cx, cy)` fahren, bis alle 7 Punkte aufeinander liegen.
-   - **Fokus-Sweep:** Pro Spiegel `PISTON m ±50` in kleinen Schritten verfahren, bis der Spot-Durchmesser (FWHM) minimal ist.
+| 7-Mirror Honeycomb Chassis | Complete `Hex7-114` OTA (`F = 900 mm`) |
+|---|---|
+| ![Hex7-114 Chassis](docs/images/01-chassis-hero.jpg) | ![Hex7-114 Full Telescope](docs/images/02-full-telescope.jpg) |
+
+| Exploded Maxwell Kinematics & Stepped Lap-Joint | Modular 6-Segment Focus Spider (`Ø 296 mm`) |
+|---|---|
+| ![Exploded View](docs/images/03-exploded-maxwell.jpg) | ![Focus Spider](docs/images/04-focus-spider.jpg) |
+
+| Plan 2 (`Hex7-203`, 21" Equivalent) | OnStepX Alt-Az GoTo Drive Blocks |
+|---|---|
+| ![Plan 2 Hex7-203](docs/images/05-plan2-hex7-203.jpg) | ![OnStepX GoTo Drives](docs/images/06-onstepx-goto.jpg) |
 
 ---
 
-## 5. Dateien im Projekt
+## 1. Optics & Physics: What Works (and Honest Limits)
 
-### Plan 1 — Kompakt (`7× D114F900`, 3D-Druck, `28BYJ-48`)
-- `README.md` — Plan 1 (Machbarkeit, Optik-Werte, Bauanleitung)
-- `BOM.md` & `bom.csv` — Stückliste Plan 1 (~484 €)
-- `cad/hex7_telescope.scad` — Parametrisches OpenSCAD-Modell für `D114F900`
-- `firmware/mirror_array_esp32/mirror_array_esp32.ino` — ESP32-Firmware für `21× 28BYJ-48` über `6× MCP23017`
+All optical geometry is computed directly in [`scripts/optics_and_kinematics.py`](scripts/optics_and_kinematics.py):
 
-### Plan 2 — Groß (`7× D203F1600`, 30×30 Alu-Rahmen, `21× NEMA 17`)
-- `plans/plan_d203_f1600_nema17.md` — Vollständiger Plan 2 inkl. Direktvergleich & 6-Schritte-Anleitung
-- `plans/BOM_d203_nema17.md` & `plans/bom_d203_nema17.csv` — Stückliste Plan 2 (~1.530 €)
-- `cad/hex7_d203_nema17.scad` — Parametrisches OpenSCAD-Modell (`D203F1600`, `NEMA 17`, `3,99°`-Keile, 3-teilige Zelle)
-- `firmware/nema17_shared_step_esp32/nema17_shared_step_esp32.ino` — ESP32-Firmware für `21× NEMA 17` (Shared `STEP`/`DIR` + `2× MCP23017`, auch optional für Plan 1 nutzbar)
+- **Use `D114F900` (spherical, `f/7.9`) — NOT `D114F450`:** Halving the focal length doubles the outer mirror tilt from `4.09°` to `8.27°` and makes off-axis astigmatism/coma ~4× worse (`2.35 mm` spot vs. `0.60 mm`).
+- **Incoherent Light Bucket (not a planetary astrograph):** Tilted off-the-shelf spherical mirrors and thermally expanding 3D-printed plastics combine the 7 images **incoherently** (coherent phasing would require `< 50 nm` stability). Hex7 excels at **photometry (exoplanet transits, variable stars), fiber spectroscopy, light-flux collection, and JWST-style closed-loop auto-collimation**.
+- **Prime-Focus Camera (3.5% obstruction):** At `f/2.43` effective focal ratio, a Newtonian secondary would block most of the center mirror. Mounting a compact 1.25″ USB camera (**Svbony SV205** USB 3.0 UVC, or **Raspberry Pi HQ Camera IMX477**) directly at `Z = 900 mm` blocks only `3.5%` (Plan 1) / `1.6%` (Plan 2) and provides live closed-loop feedback for aligning all 7 spots.
 
-### GoTo-Montierung mit automatischer Nachführung (`OnStepX` Alt-Az)
-- `plans/goto_mount_onstepx.md` — Kompletter Bauplan & BOM für beide Pläne (~135 € für Plan 1 / ~215 € für Plan 2)
-- `firmware/onstepx_goto/Config_Plan1_D114.h` & `Config_Plan2_D203.h` — Fertige `OnStepX`-Konfigurationen (`FYSETC E4` + WLAN + SkySafari/Stellarium)
-- `cad/goto_gt2_drive_brackets.scad` — Parametrische OpenSCAD-Antriebshalter für GT2-Riemen & Planetengetriebe
+---
 
-### Gemeinsame Werkzeuge
-- `scripts/optics_and_kinematics.py` — 3D-Raytracing- & Aktuator-Rechner (`--preset d114` oder `--preset d203`)
+## 2. Parametric B-Rep CAD (`v2`) — Verified Collision-Free
+
+The original OpenSCAD concept drafts (`cad/*.scad`) were audited and completely re-engineered in parametric **Build123d / OpenCASCADE** (`cad_u1/`) with **0.000 mm³ interference** across all mated parts:
+
+1. **Stepped M4 Lap-Joint Flanges** (`Z = 0..5 mm` + `Z = 5..10 mm`) with captive hex nut pockets (zero collision between `center_hub` and `outer_pod`).
+2. **Solid Tapered `4.09°` / `3.99°` Wedge Pedestals** sitting 100% flat on `Z = 0.00 mm` (no floating pods, ample motor clearance underneath).
+3. **Integrated Anti-Rotation U-Guide Towers** next to all 21 leadscrew bores (`0.30 mm` side clearance, `1.0 mm` radial clearance).
+4. **Exact Trigonometric Truss Sockets** (`3.18°` Plan 1 / `3.15°` Plan 2) at both chassis and spider with split pinch clamps.
+5. **Modular 6-Segment Interlocking Focus Spider** (`Ø 296 mm` / `Ø 460 mm`) printing flat on a `270 × 270 mm` bed (and `220 × 220 mm`).
+6. **83× M3 Heat-Set Insert Bores (`Ø 4.60 × 6.5 mm`, Plan 1 v2):** Built into all 42 `28BYJ-48` motor mounts, 21 pull-through spring anchors, 12 truss pinch clamps, 6 spider ring lap splices, and **2× radial M3 camera lock screws** on the 1.25″ Svbony SV205 hub.
+7. **Full-Depth Twin `608ZZ` GoTo Bearing Bosses** (`16.5 mm`) and true triangular YZ structural gussets on the OnStepX drive blocks.
+
+---
+
+## 3. Snapmaker U1 4-Color Print Plates (Plan 1)
+
+All color accents are modeled as **0.60 mm flush inlays** (3 layers @ 0.20 mm, mutually exclusive `0.000 mm³` overlap) for clean, low-waste printing on 4-toolhead printers like the **Snapmaker U1** (`270 × 270 × 270 mm`) — or single-color on any `220 × 220 mm` printer:
+
+- **T1 Matte Black (`#181A1E`):** Structural chassis & stray-light suppression
+- **T2 JWST Gold (`#D4A017`):** Hexagonal mirror bezels, segment IDs (`#0–#6`), tilt angle badges
+- **T3 Titanium Silver (`#A8B0BA`):** 21 actuator nuts, spindle collars, silicone glue target rings
+- **T4 Signal Orange (`#E85D04`):** `→ #0` alignment arrows, Maxwell domes, spring highlight rings, solar warning collar
+
+**Material & Slicer Settings:** **PETG, ASA, or CF-PETG only** *(never PLA — warps in heat!)* · `0.20 mm` layer height · `4` perimeters · `30%` Gyroid infill · `0.4 mm` nozzle · total Plan 1 usage **~1.51 kg PETG**.
+
+| Plate | Contents | Prints | Footprint | File |
+|---|---|---:|---|---|
+| **Master** | All 8 Plan 1 plates bundled | — | `270 × 270 mm` | [`Hex7_114_Snapmaker_U1_Complete_Multicolor.3mf`](print_files/plan1_hex7_114/Hex7_114_Snapmaker_U1_Complete_Multicolor.3mf) |
+| **P1** | `1× Center Hub` + `3× Actuator Nut M3` | `1×` | `136 × 172 × 25 mm` | [`P1_CenterHub_and_3xNuts.3mf`](print_files/plan1_hex7_114/snapmaker_u1_plates/P1_CenterHub_and_3xNuts.3mf) |
+| **P2** | `2× Outer Pod (4.09°)` | **`3×`** *(6 pods)* | `156 × 233 × 38 mm` | [`P2_OuterPods_Pair_Print3x.3mf`](print_files/plan1_hex7_114/snapmaker_u1_plates/P2_OuterPods_Pair_Print3x.3mf) |
+| **P3–P5** | `Mirror Cells #0/#1`, `#2/#3`, `#4/#5` | `1×` each | `259 × 132 × 12 mm` | `print_files/plan1_hex7_114/snapmaker_u1_plates/P3..P5*.3mf` |
+| **P6** | `Mirror Cell #6` + `18× Actuator Nut M3` | `1×` | `234 × 190 × 13 mm` | [`P6_MirrorCell_6_and_18xNuts.3mf`](print_files/plan1_hex7_114/snapmaker_u1_plates/P6_MirrorCell_6_and_18xNuts.3mf) |
+| **P7–P8** | `Focus Spider Hub` + `3× Vanes` + `6× 60° Arcs` | `1×` each | `253 × 196 × 18 mm` | `print_files/plan1_hex7_114/snapmaker_u1_plates/P7..P8*.3mf` |
+| **GoTo** | Plan 1 GT2 + Plan 2 PG5 OnStepX Drives | `1×` | `270 × 270 mm` | [`OnStepX_GoTo_Drives_Snapmaker_U1_Multicolor.3mf`](print_files/goto_onstepx_mount/OnStepX_GoTo_Drives_Snapmaker_U1_Multicolor.3mf) |
+| **Plan 2** | All 6 `Hex7-203` plates bundled | — | `270 × 270 mm` | [`Hex7_203_Snapmaker_U1_Complete_Multicolor.3mf`](print_files/plan2_hex7_203/Hex7_203_Snapmaker_U1_Complete_Multicolor.3mf) |
+
+---
+
+## 4. Electronics, Firmware & Auto-Alignment
+
+### Mirror Array Controller ([`firmware/mirror_array_esp32/mirror_array_esp32.ino`](firmware/mirror_array_esp32/mirror_array_esp32.ino))
+- Drives **21× `28BYJ-48`** sequentially via **6× `MCP23017`** I²C GPIO expanders (`0x20–0x25`, 96 GPIOs) and `ULN2003` drivers.
+- **Olimex `ESP32-POE-ISO` ready** (`#define USE_OLIMEX_ESP32_POE_ISO 1`): maps I²C to **`GPIO13` (SDA) / `GPIO32` (SCL)** (Ethernet-PHY and WROVER safe) and exposes both **USB-Serial (`115200` baud)** and **Ethernet TCP (`port 7070`)**.
+- **Power architecture:** A single `12 V / 5 A` supply powers the GoTo board (`FYSETC E4`) and feeds a `5 V / 3 A` buck converter for the 21× `ULN2003` boards (common GND). *Do not power motors from the `ESP32-POE-ISO` isolated 5 V rail (200 mA max).*
+- **Zero tube-seeing & backlash compensation:** Coils power off immediately after each move (self-locking M3 leadscrews); every move approaches from the tensioned pulling direction.
+
+### OnStepX Alt-Az GoTo Mount ([`plans/goto_mount_onstepx.md`](plans/goto_mount_onstepx.md))
+- Runs independently on a **`FYSETC E4`** (`ESP32` + `4× TMC2209` + Wi-Fi for Stellarium, SkySafari, N.I.N.A., ASCOM, INDI) with ready-to-flash configs:
+  - [`firmware/onstepx_goto/Config_Plan1_D114.h`](firmware/onstepx_goto/Config_Plan1_D114.h) (`103.1:1` 2-stage GT2, `STEPS_PER_DEGREE = 1832.60`, `2× NEMA 17` e.g. STEPPERONLINE `17HS15-1504S-X1` / `17HE19-2004S`)
+  - [`firmware/onstepx_goto/Config_Plan2_D203.h`](firmware/onstepx_goto/Config_Plan2_D203.h) (`203.4:1` PG5 + 10 mm GT2, `STEPS_PER_DEGREE = 3616.32`)
+
+### Closed-Loop 7-Mirror Alignment Protocol
+```text
+MOVE   <mirror 0..6> <motor 0..2> <rel_steps>
+TILT   <mirror 0..6> <dx_steps> <dy_steps>
+PISTON <mirror 0..6> <rel_steps>
+POS
+ZERO
+```
+1. Point at a bright star (tracked by OnStepX) or a distant artificial star (white LED behind a 0.1 mm pinhole at ≥ 25 m).
+2. **Wiggle test:** Send `TILT m 80 0` for each segment `m = 0..6` so the camera identifies which spot belongs to which mirror.
+3. **Stacking:** Move all 7 spots to the center crosshair `(cx, cy)` via `TILT`.
+4. **Focus sweep:** Sweep `PISTON m ±50` per mirror until spot FWHM is minimized.
+
+---
+
+## 5. Repository Layout
+
+```text
+polyscope/
+├── README.md                              # Project overview & build guide
+├── LICENSE                                # Dual license: MIT (code) + CC BY-SA 4.0 (CAD/docs)
+├── BOM.md / bom.csv                       # Plan 1 + GoTo bill of materials
+├── plans/
+│   ├── plan_d203_f1600_nema17.md          # Plan 2 (7× D203F1600, 21" equiv.) full guide
+│   ├── BOM_d203_nema17.md / .csv          # Plan 2 bill of materials
+│   └── goto_mount_onstepx.md              # OnStepX Alt-Az GoTo mount design & BOM
+├── cad_u1/                                # Parametric Build123d v2 CAD & U1 3MF pipeline
+│   ├── build_plan1_hex7_114.py            # Plan 1 B-Rep generator (83× M3 inserts, 8 U1 plates)
+│   ├── build_plan2_and_goto.py            # Plan 2 + OnStepX GoTo B-Rep generator
+│   ├── u1_multiplate_3mf.py               # Multi-plate Snapmaker U1 .3mf exporter
+│   ├── export_render_meshes.py            # Per-material watertight STL exporter for Blender
+│   ├── build_release_packages.py          # Generates Snapmaker Space / Printables / Thingiverse packs
+│   └── build_instagram_pack.py            # Social carousel/story generator
+├── cad/                                   # Legacy OpenSCAD concept drafts
+├── print_files/                           # Ready-to-print .3mf, .stl, and editable .step files
+│   ├── plan1_hex7_114/                    # Plan 1 master 8-plate .3mf, single plates, STLs, STEPs
+│   ├── plan2_hex7_203/                    # Plan 2 master 6-plate .3mf, single plates, STLs, STEPs
+│   └── goto_onstepx_mount/                # GoTo 2-plate .3mf, STLs, STEPs
+├── firmware/
+│   ├── mirror_array_esp32/                # Plan 1: ESP32 / ESP32-POE-ISO + 6× MCP23017 (21× 28BYJ-48)
+│   ├── nema17_shared_step_esp32/          # Plan 2: ESP32 + 2× MCP23017 shared STEP/DIR (21× NEMA 17)
+│   └── onstepx_goto/                      # OnStepX Config_Plan1_D114.h & Config_Plan2_D203.h
+├── scripts/
+│   └── optics_and_kinematics.py           # 3D raytracer & actuator kinematics (`--preset d114|d203`)
+├── docs/images/                           # Web-optimized Blender Cycles renders for README
+└── blog/
+    └── hex7-jwst-diy-teleskop-blog.md     # Accompanying German blog article source
+```
+
+---
+
+## License
+
+- **Code, Firmware & Scripts** (`firmware/`, `scripts/`, `cad_u1/`): **MIT License**
+- **Hardware, CAD, 3D-Print Files & Documentation** (`cad/`, `print_files/`, `plans/`, `docs/`, `blog/`, `BOM*`): **CC BY-SA 4.0**
+
+See [`LICENSE`](LICENSE) for full terms.

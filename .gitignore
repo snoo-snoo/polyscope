@@ -1,0 +1,24 @@
+# Generated release bundles (regenerable via cad_u1/build_release_packages.py)
+releases/
+
+# Raw Blender scenes, backups, and intermediate render mesh bundles
+# (regenerable via cad_u1/export_render_meshes.py; web-optimized gallery images live in docs/images/)
+renders/
+*.blend
+*.blend1
+
+# Social media export packs & blog deployment staging
+social/
+blog/snoo_at_deploy/
+blog/*.html
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+*.bak*
+*.tmp

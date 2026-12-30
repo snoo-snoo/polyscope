@@ -1,0 +1,554 @@
+{
+  "plan": "Plan 1: Hex7-114 (7x D114F900 + 21x 28BYJ-48)",
+  "truss_angle_deg_exact": 3.18,
+  "outer_tilt_deg": 4.09,
+  "outer_z_offset_mm": 9.4,
+  "master_3mf": {
+    "path": "/home/michael/code/polyscope/print_files/plan1_hex7_114/Hex7_114_Snapmaker_U1_Complete_Multicolor.3mf",
+    "file_size_bytes": 4392891,
+    "plate_count": 8,
+    "extruders": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "plates": [
+      {
+        "plate_id": 1,
+        "plate_name": "P1_CenterHub_and_3xNuts",
+        "object_count": 4,
+        "bbox_mm": {
+          "x": [
+            67.06,
+            202.94
+          ],
+          "y": [
+            40.0,
+            212.0
+          ],
+          "z": [
+            0.0,
+            25.0
+          ]
+        },
+        "solid_volume_cm3": 103.01,
+        "est_petg_mass_g_by_toolhead": {
+          "T1": 91.1,
+          "T2": 0.4,
+          "T3": 2.4,
+          "T4": 0.3
+        },
+        "est_total_petg_g": 94.2
+      },
+      {
+        "plate_id": 2,
+        "plate_name": "P2_OuterPods_Pair_Print3x",
+        "object_count": 2,
+        "bbox_mm": {
+          "x": [
+            57.25,
+            212.75
+          ],
+          "y": [
+            18.31,
+            251.69
+          ],
+          "z": [
+            0.0,
+            38.42
+          ]
+        },
+        "solid_volume_cm3": 248.82,
+        "est_petg_mass_g_by_toolhead": {
+          "T1": 226.2,
+          "T2": 0.7,
+          "T3": 0.4,
+          "T4": 0.2
+        },
+        "est_total_petg_g": 227.5
+      },
+      {
+        "plate_id": 3,
+        "plate_name": "P3_MirrorCells_0_and_1",
+        "object_count": 2,
+        "bbox_mm": {
+          "x": [
+            9.4,
+            268.6
+          ],
+          "y": [
+            69.2,
+            200.8
+          ],
+          "z": [
+            0.0,
+            12.0
+          ]
+        },
+        "solid_volume_cm3": 139.27,
+        "est_petg_mass_g_by_toolhead": {
+          "T1": 126.2,
+          "T2": 0.6,
+          "T3": 0.4,
+          "T4": 0.2
+        },
+        "est_total_petg_g": 127.4
+      },
+      {
+        "plate_id": 4,
+        "plate_name": "P4_MirrorCells_2_and_3",
+        "object_count": 2,
+        "bbox_mm": {
+          "x": [
+            9.4,
+            268.6
+          ],
+          "y": [
+            69.2,
+            200.8
+          ],
+          "z": [
+            0.0,
+            12.0
+          ]
+        },
+        "solid_volume_cm3": 139.27,
+        "est_petg_mass_g_by_toolhead": {
+          "T1": 126.2,
+          "T2": 0.6,
+          "T3": 0.4,
+          "T4": 0.2
+        },
+        "est_total_petg_g": 127.4
+      },
+      {
+        "plate_id": 5,
+        "plate_name": "P5_MirrorCells_4_and_5",
+        "object_count": 2,
+        "bbox_mm": {
+          "x": [
+            9.4,
+            268.6
+          ],
+          "y": [
+            69.2,
+            200.8
+          ],
+          "z": [
+            0.0,
+            12.0
+          ]
+        },
+        "solid_volume_cm3": 139.27,
+        "est_petg_mass_g_by_toolhead": {
+          "T1": 126.2,
+          "T2": 0.6,
+          "T3": 0.4,
+          "T4": 0.2
+        },
+        "est_total_petg_g": 127.4
+      },
+      {
+        "plate_id": 6,
+        "plate_name": "P6_MirrorCell_6_and_18xNuts",
+        "object_count": 19,
+        "bbox_mm": {
+          "x": [
+            13.4,
+            247.7
+          ],
+          "y": [
+            40.0,
+            230.0
+          ],
+          "z": [
+            0.0,
+            13.17
+          ]
+        },
+        "solid_volume_cm3": 85.9,
+        "est_petg_mass_g_by_toolhead": {
+          "T1": 63.1,
+          "T2": 0.3,
+          "T3": 13.9,
+          "T4": 1.2
+        },
+        "est_total_petg_g": 78.5
+      },
+      {
+        "plate_id": 7,
+        "plate_name": "P7_FocusSpider_Hub_Vanes_3xArcs",
+        "object_count": 7,
+        "bbox_mm": {
+          "x": [
+            14.0,
+            265.25
+          ],
+          "y": [
+            53.0,
+            243.64
+          ],
+          "z": [
+            0.0,
+            18.0
+          ]
+        },
+        "solid_volume_cm3": 161.74,
+        "est_petg_mass_g_by_toolhead": {
+          "T1": 146.4,
+          "T2": 1.0,
+          "T3": 0.3,
+          "T4": 0.2
+        },
+        "est_total_petg_g": 147.9
+      },
+      {
+        "plate_id": 8,
+        "plate_name": "P8_FocusSpider_3xArcs_B",
+        "object_count": 3,
+        "bbox_mm": {
+          "x": [
+            41.0,
+            229.0
+          ],
+          "y": [
+            54.61,
+            215.39
+          ],
+          "z": [
+            0.0,
+            18.0
+          ]
+        },
+        "solid_volume_cm3": 112.74,
+        "est_petg_mass_g_by_toolhead": {
+          "T1": 102.4,
+          "T2": 0.5,
+          "T3": 0.3
+        },
+        "est_total_petg_g": 103.2
+      }
+    ]
+  },
+  "individual_plates": [
+    {
+      "path": "/home/michael/code/polyscope/print_files/plan1_hex7_114/snapmaker_u1_plates/P1_CenterHub_and_3xNuts.3mf",
+      "file_size_bytes": 531946,
+      "plate_count": 1,
+      "extruders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "plates": [
+        {
+          "plate_id": 1,
+          "plate_name": "P1_CenterHub_and_3xNuts",
+          "object_count": 4,
+          "bbox_mm": {
+            "x": [
+              67.06,
+              202.94
+            ],
+            "y": [
+              40.0,
+              212.0
+            ],
+            "z": [
+              0.0,
+              25.0
+            ]
+          },
+          "solid_volume_cm3": 103.01,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 91.1,
+            "T2": 0.4,
+            "T3": 2.4,
+            "T4": 0.3
+          },
+          "est_total_petg_g": 94.2
+        }
+      ]
+    },
+    {
+      "path": "/home/michael/code/polyscope/print_files/plan1_hex7_114/snapmaker_u1_plates/P2_OuterPods_Pair_Print3x.3mf",
+      "file_size_bytes": 947384,
+      "plate_count": 1,
+      "extruders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "plates": [
+        {
+          "plate_id": 1,
+          "plate_name": "P2_OuterPods_Pair_Print3x",
+          "object_count": 2,
+          "bbox_mm": {
+            "x": [
+              57.25,
+              212.75
+            ],
+            "y": [
+              18.31,
+              251.69
+            ],
+            "z": [
+              0.0,
+              38.42
+            ]
+          },
+          "solid_volume_cm3": 248.82,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 226.2,
+            "T2": 0.7,
+            "T3": 0.4,
+            "T4": 0.2
+          },
+          "est_total_petg_g": 227.5
+        }
+      ]
+    },
+    {
+      "path": "/home/michael/code/polyscope/print_files/plan1_hex7_114/snapmaker_u1_plates/P3_MirrorCells_0_and_1.3mf",
+      "file_size_bytes": 393159,
+      "plate_count": 1,
+      "extruders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "plates": [
+        {
+          "plate_id": 1,
+          "plate_name": "P3_MirrorCells_0_and_1",
+          "object_count": 2,
+          "bbox_mm": {
+            "x": [
+              9.4,
+              268.6
+            ],
+            "y": [
+              69.2,
+              200.8
+            ],
+            "z": [
+              0.0,
+              12.0
+            ]
+          },
+          "solid_volume_cm3": 139.27,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 126.2,
+            "T2": 0.6,
+            "T3": 0.4,
+            "T4": 0.2
+          },
+          "est_total_petg_g": 127.4
+        }
+      ]
+    },
+    {
+      "path": "/home/michael/code/polyscope/print_files/plan1_hex7_114/snapmaker_u1_plates/P4_MirrorCells_2_and_3.3mf",
+      "file_size_bytes": 421396,
+      "plate_count": 1,
+      "extruders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "plates": [
+        {
+          "plate_id": 1,
+          "plate_name": "P4_MirrorCells_2_and_3",
+          "object_count": 2,
+          "bbox_mm": {
+            "x": [
+              9.4,
+              268.6
+            ],
+            "y": [
+              69.2,
+              200.8
+            ],
+            "z": [
+              0.0,
+              12.0
+            ]
+          },
+          "solid_volume_cm3": 139.27,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 126.2,
+            "T2": 0.6,
+            "T3": 0.4,
+            "T4": 0.2
+          },
+          "est_total_petg_g": 127.4
+        }
+      ]
+    },
+    {
+      "path": "/home/michael/code/polyscope/print_files/plan1_hex7_114/snapmaker_u1_plates/P5_MirrorCells_4_and_5.3mf",
+      "file_size_bytes": 379395,
+      "plate_count": 1,
+      "extruders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "plates": [
+        {
+          "plate_id": 1,
+          "plate_name": "P5_MirrorCells_4_and_5",
+          "object_count": 2,
+          "bbox_mm": {
+            "x": [
+              9.4,
+              268.6
+            ],
+            "y": [
+              69.2,
+              200.8
+            ],
+            "z": [
+              0.0,
+              12.0
+            ]
+          },
+          "solid_volume_cm3": 139.27,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 126.2,
+            "T2": 0.6,
+            "T3": 0.4,
+            "T4": 0.2
+          },
+          "est_total_petg_g": 127.4
+        }
+      ]
+    },
+    {
+      "path": "/home/michael/code/polyscope/print_files/plan1_hex7_114/snapmaker_u1_plates/P6_MirrorCell_6_and_18xNuts.3mf",
+      "file_size_bytes": 1142967,
+      "plate_count": 1,
+      "extruders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "plates": [
+        {
+          "plate_id": 1,
+          "plate_name": "P6_MirrorCell_6_and_18xNuts",
+          "object_count": 19,
+          "bbox_mm": {
+            "x": [
+              13.4,
+              247.7
+            ],
+            "y": [
+              40.0,
+              230.0
+            ],
+            "z": [
+              0.0,
+              13.17
+            ]
+          },
+          "solid_volume_cm3": 85.9,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 63.1,
+            "T2": 0.3,
+            "T3": 13.9,
+            "T4": 1.2
+          },
+          "est_total_petg_g": 78.5
+        }
+      ]
+    },
+    {
+      "path": "/home/michael/code/polyscope/print_files/plan1_hex7_114/snapmaker_u1_plates/P7_FocusSpider_Hub_Vanes_3xArcs.3mf",
+      "file_size_bytes": 385589,
+      "plate_count": 1,
+      "extruders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "plates": [
+        {
+          "plate_id": 1,
+          "plate_name": "P7_FocusSpider_Hub_Vanes_3xArcs",
+          "object_count": 7,
+          "bbox_mm": {
+            "x": [
+              14.0,
+              265.25
+            ],
+            "y": [
+              53.0,
+              243.64
+            ],
+            "z": [
+              0.0,
+              18.0
+            ]
+          },
+          "solid_volume_cm3": 161.74,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 146.4,
+            "T2": 1.0,
+            "T3": 0.3,
+            "T4": 0.2
+          },
+          "est_total_petg_g": 147.9
+        }
+      ]
+    },
+    {
+      "path": "/home/michael/code/polyscope/print_files/plan1_hex7_114/snapmaker_u1_plates/P8_FocusSpider_3xArcs_B.3mf",
+      "file_size_bytes": 208222,
+      "plate_count": 1,
+      "extruders": [
+        1,
+        2,
+        3
+      ],
+      "plates": [
+        {
+          "plate_id": 1,
+          "plate_name": "P8_FocusSpider_3xArcs_B",
+          "object_count": 3,
+          "bbox_mm": {
+            "x": [
+              41.0,
+              229.0
+            ],
+            "y": [
+              54.61,
+              215.39
+            ],
+            "z": [
+              0.0,
+              18.0
+            ]
+          },
+          "solid_volume_cm3": 112.74,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 102.4,
+            "T2": 0.5,
+            "T3": 0.3
+          },
+          "est_total_petg_g": 103.2
+        }
+      ]
+    }
+  ]
+}

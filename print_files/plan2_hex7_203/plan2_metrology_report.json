@@ -1,0 +1,555 @@
+{
+  "plan2": {
+    "master_3mf": {
+      "path": "/home/michael/code/polyscope/print_files/plan2_hex7_203/Hex7_203_Snapmaker_U1_Complete_Multicolor.3mf",
+      "file_size_bytes": 2503391,
+      "plate_count": 6,
+      "extruders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "plates": [
+        {
+          "plate_id": 1,
+          "plate_name": "P1_CenterPlate203_x1",
+          "object_count": 1,
+          "bbox_mm": {
+            "x": [
+              33.0,
+              237.0
+            ],
+            "y": [
+              46.67,
+              223.33
+            ],
+            "z": [
+              0.0,
+              30.0
+            ]
+          },
+          "solid_volume_cm3": 285.39,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 259.7,
+            "T2": 0.8,
+            "T3": 0.4,
+            "T4": 0.0
+          },
+          "est_total_petg_g": 260.9
+        },
+        {
+          "plate_id": 2,
+          "plate_name": "P2_OuterWedge203_Print6x",
+          "object_count": 1,
+          "bbox_mm": {
+            "x": [
+              32.02,
+              237.98
+            ],
+            "y": [
+              46.67,
+              223.33
+            ],
+            "z": [
+              0.0,
+              52.5
+            ]
+          },
+          "solid_volume_cm3": 384.67,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 350.6,
+            "T2": 0.8,
+            "T3": 0.4,
+            "T4": 0.0
+          },
+          "est_total_petg_g": 351.8
+        },
+        {
+          "plate_id": 3,
+          "plate_name": "P3_MirrorCell203_1Piece_Print7x",
+          "object_count": 1,
+          "bbox_mm": {
+            "x": [
+              20.15,
+              249.85
+            ],
+            "y": [
+              19.9,
+              250.1
+            ],
+            "z": [
+              0.0,
+              16.0
+            ]
+          },
+          "solid_volume_cm3": 267.17,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 243.3,
+            "T2": 0.7,
+            "T3": 0.3,
+            "T4": 0.0
+          },
+          "est_total_petg_g": 244.3
+        },
+        {
+          "plate_id": 4,
+          "plate_name": "P4_ActuatorNuts_M6_21x",
+          "object_count": 21,
+          "bbox_mm": {
+            "x": [
+              63.0,
+              207.0
+            ],
+            "y": [
+              31.0,
+              239.0
+            ],
+            "z": [
+              0.0,
+              18.95
+            ]
+          },
+          "solid_volume_cm3": 60.2,
+          "est_petg_mass_g_by_toolhead": {
+            "T3": 50.0,
+            "T4": 5.0
+          },
+          "est_total_petg_g": 55.0
+        },
+        {
+          "plate_id": 5,
+          "plate_name": "P5_FocusSpider203_Hub_Vanes_2xArcs",
+          "object_count": 6,
+          "bbox_mm": {
+            "x": [
+              19.5,
+              264.0
+            ],
+            "y": [
+              10.07,
+              259.93
+            ],
+            "z": [
+              0.0,
+              24.0
+            ]
+          },
+          "solid_volume_cm3": 283.56,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 257.3,
+            "T2": 1.6,
+            "T4": 0.3
+          },
+          "est_total_petg_g": 259.2
+        },
+        {
+          "plate_id": 6,
+          "plate_name": "P6_FocusSpider203_2xArcs_Print2x",
+          "object_count": 2,
+          "bbox_mm": {
+            "x": [
+              59.5,
+              210.5
+            ],
+            "y": [
+              10.07,
+              259.93
+            ],
+            "z": [
+              0.0,
+              24.0
+            ]
+          },
+          "solid_volume_cm3": 197.57,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 180.0,
+            "T2": 0.6
+          },
+          "est_total_petg_g": 180.6
+        }
+      ]
+    },
+    "individual_plates": [
+      {
+        "path": "/home/michael/code/polyscope/print_files/plan2_hex7_203/snapmaker_u1_plates/P1_CenterPlate203_x1.3mf",
+        "file_size_bytes": 372109,
+        "plate_count": 1,
+        "extruders": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "plates": [
+          {
+            "plate_id": 1,
+            "plate_name": "P1_CenterPlate203_x1",
+            "object_count": 1,
+            "bbox_mm": {
+              "x": [
+                33.0,
+                237.0
+              ],
+              "y": [
+                46.67,
+                223.33
+              ],
+              "z": [
+                0.0,
+                30.0
+              ]
+            },
+            "solid_volume_cm3": 285.39,
+            "est_petg_mass_g_by_toolhead": {
+              "T1": 259.7,
+              "T2": 0.8,
+              "T3": 0.4,
+              "T4": 0.0
+            },
+            "est_total_petg_g": 260.9
+          }
+        ]
+      },
+      {
+        "path": "/home/michael/code/polyscope/print_files/plan2_hex7_203/snapmaker_u1_plates/P2_OuterWedge203_Print6x.3mf",
+        "file_size_bytes": 485263,
+        "plate_count": 1,
+        "extruders": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "plates": [
+          {
+            "plate_id": 1,
+            "plate_name": "P2_OuterWedge203_Print6x",
+            "object_count": 1,
+            "bbox_mm": {
+              "x": [
+                32.02,
+                237.98
+              ],
+              "y": [
+                46.67,
+                223.33
+              ],
+              "z": [
+                0.0,
+                52.5
+              ]
+            },
+            "solid_volume_cm3": 384.67,
+            "est_petg_mass_g_by_toolhead": {
+              "T1": 350.6,
+              "T2": 0.8,
+              "T3": 0.4,
+              "T4": 0.0
+            },
+            "est_total_petg_g": 351.8
+          }
+        ]
+      },
+      {
+        "path": "/home/michael/code/polyscope/print_files/plan2_hex7_203/snapmaker_u1_plates/P3_MirrorCell203_1Piece_Print7x.3mf",
+        "file_size_bytes": 255602,
+        "plate_count": 1,
+        "extruders": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "plates": [
+          {
+            "plate_id": 1,
+            "plate_name": "P3_MirrorCell203_1Piece_Print7x",
+            "object_count": 1,
+            "bbox_mm": {
+              "x": [
+                20.15,
+                249.85
+              ],
+              "y": [
+                19.9,
+                250.1
+              ],
+              "z": [
+                0.0,
+                16.0
+              ]
+            },
+            "solid_volume_cm3": 267.17,
+            "est_petg_mass_g_by_toolhead": {
+              "T1": 243.3,
+              "T2": 0.7,
+              "T3": 0.3,
+              "T4": 0.0
+            },
+            "est_total_petg_g": 244.3
+          }
+        ]
+      },
+      {
+        "path": "/home/michael/code/polyscope/print_files/plan2_hex7_203/snapmaker_u1_plates/P4_ActuatorNuts_M6_21x.3mf",
+        "file_size_bytes": 1073491,
+        "plate_count": 1,
+        "extruders": [
+          3,
+          4
+        ],
+        "plates": [
+          {
+            "plate_id": 1,
+            "plate_name": "P4_ActuatorNuts_M6_21x",
+            "object_count": 21,
+            "bbox_mm": {
+              "x": [
+                63.0,
+                207.0
+              ],
+              "y": [
+                31.0,
+                239.0
+              ],
+              "z": [
+                0.0,
+                18.95
+              ]
+            },
+            "solid_volume_cm3": 60.2,
+            "est_petg_mass_g_by_toolhead": {
+              "T3": 50.0,
+              "T4": 5.0
+            },
+            "est_total_petg_g": 55.0
+          }
+        ]
+      },
+      {
+        "path": "/home/michael/code/polyscope/print_files/plan2_hex7_203/snapmaker_u1_plates/P5_FocusSpider203_Hub_Vanes_2xArcs.3mf",
+        "file_size_bytes": 231144,
+        "plate_count": 1,
+        "extruders": [
+          1,
+          2,
+          4
+        ],
+        "plates": [
+          {
+            "plate_id": 1,
+            "plate_name": "P5_FocusSpider203_Hub_Vanes_2xArcs",
+            "object_count": 6,
+            "bbox_mm": {
+              "x": [
+                19.5,
+                264.0
+              ],
+              "y": [
+                10.07,
+                259.93
+              ],
+              "z": [
+                0.0,
+                24.0
+              ]
+            },
+            "solid_volume_cm3": 283.56,
+            "est_petg_mass_g_by_toolhead": {
+              "T1": 257.3,
+              "T2": 1.6,
+              "T4": 0.3
+            },
+            "est_total_petg_g": 259.2
+          }
+        ]
+      },
+      {
+        "path": "/home/michael/code/polyscope/print_files/plan2_hex7_203/snapmaker_u1_plates/P6_FocusSpider203_2xArcs_Print2x.3mf",
+        "file_size_bytes": 97277,
+        "plate_count": 1,
+        "extruders": [
+          1,
+          2
+        ],
+        "plates": [
+          {
+            "plate_id": 1,
+            "plate_name": "P6_FocusSpider203_2xArcs_Print2x",
+            "object_count": 2,
+            "bbox_mm": {
+              "x": [
+                59.5,
+                210.5
+              ],
+              "y": [
+                10.07,
+                259.93
+              ],
+              "z": [
+                0.0,
+                24.0
+              ]
+            },
+            "solid_volume_cm3": 197.57,
+            "est_petg_mass_g_by_toolhead": {
+              "T1": 180.0,
+              "T2": 0.6
+            },
+            "est_total_petg_g": 180.6
+          }
+        ]
+      }
+    ]
+  },
+  "goto": {
+    "master_3mf": {
+      "path": "/home/michael/code/polyscope/print_files/goto_onstepx_mount/OnStepX_GoTo_Drives_Snapmaker_U1_Multicolor.3mf",
+      "file_size_bytes": 567730,
+      "plate_count": 2,
+      "extruders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "plates": [
+        {
+          "plate_id": 1,
+          "plate_name": "P1_GoTo_Plan1_GT2_AZ_and_ALT",
+          "object_count": 2,
+          "bbox_mm": {
+            "x": [
+              76.0,
+              194.0
+            ],
+            "y": [
+              50.0,
+              220.0
+            ],
+            "z": [
+              0.0,
+              40.0
+            ]
+          },
+          "solid_volume_cm3": 213.93,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 195.2,
+            "T2": 0.0,
+            "T3": 0.3,
+            "T4": 0.1
+          },
+          "est_total_petg_g": 195.6
+        },
+        {
+          "plate_id": 2,
+          "plate_name": "P2_GoTo_Plan2_PG5_AZ_and_ALT",
+          "object_count": 2,
+          "bbox_mm": {
+            "x": [
+              82.0,
+              188.0
+            ],
+            "y": [
+              42.0,
+              228.0
+            ],
+            "z": [
+              0.0,
+              48.0
+            ]
+          },
+          "solid_volume_cm3": 280.13,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 255.8,
+            "T2": 0.1,
+            "T3": 0.3,
+            "T4": 0.1
+          },
+          "est_total_petg_g": 256.3
+        }
+      ]
+    },
+    "plan1_plate": {
+      "path": "/home/michael/code/polyscope/print_files/goto_onstepx_mount/snapmaker_u1_plates/P1_GoTo_Plan1_GT2_AZ_and_ALT.3mf",
+      "file_size_bytes": 272921,
+      "plate_count": 1,
+      "extruders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "plates": [
+        {
+          "plate_id": 1,
+          "plate_name": "P1_GoTo_Plan1_GT2_AZ_and_ALT",
+          "object_count": 2,
+          "bbox_mm": {
+            "x": [
+              76.0,
+              194.0
+            ],
+            "y": [
+              50.0,
+              220.0
+            ],
+            "z": [
+              0.0,
+              40.0
+            ]
+          },
+          "solid_volume_cm3": 213.93,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 195.2,
+            "T2": 0.0,
+            "T3": 0.3,
+            "T4": 0.1
+          },
+          "est_total_petg_g": 195.6
+        }
+      ]
+    },
+    "plan2_plate": {
+      "path": "/home/michael/code/polyscope/print_files/goto_onstepx_mount/snapmaker_u1_plates/P2_GoTo_Plan2_PG5_AZ_and_ALT.3mf",
+      "file_size_bytes": 297799,
+      "plate_count": 1,
+      "extruders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "plates": [
+        {
+          "plate_id": 1,
+          "plate_name": "P2_GoTo_Plan2_PG5_AZ_and_ALT",
+          "object_count": 2,
+          "bbox_mm": {
+            "x": [
+              82.0,
+              188.0
+            ],
+            "y": [
+              42.0,
+              228.0
+            ],
+            "z": [
+              0.0,
+              48.0
+            ]
+          },
+          "solid_volume_cm3": 280.13,
+          "est_petg_mass_g_by_toolhead": {
+            "T1": 255.8,
+            "T2": 0.1,
+            "T3": 0.3,
+            "T4": 0.1
+          },
+          "est_total_petg_g": 256.3
+        }
+      ]
+    }
+  }
+}

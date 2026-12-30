@@ -1,0 +1,51 @@
+# Hex7 (Polyscope) Dual License
+
+This project uses a standard Open-Source Hardware dual-licensing model:
+
+1. **Software, Firmware & Scripts** (`firmware/`, `scripts/`, `cad_u1/*.py`) are licensed under the **MIT License**.
+2. **Hardware Designs, CAD Models, 3D-Print Files, Renders & Documentation** (`cad/`, `print_files/`, `plans/`, `docs/`, `blog/`, `BOM.md`, `bom.csv`, `README.md`) are licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**.
+
+---
+
+## Part 1: MIT License (Software, Firmware & Scripts)
+
+Copyright (c) 2026 Michael Plöckinger
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Part 2: Creative Commons Attribution-ShareAlike 4.0 International (Hardware, CAD & Docs)
+
+Copyright (c) 2026 Michael Plöckinger
+
+The hardware designs, parametric CAD models, 3D-printable `.3mf`/`.stl`/`.step`
+files, renders, bill of materials, and documentation in this repository are
+licensed under the **Creative Commons Attribution-ShareAlike 4.0 International
+License (CC BY-SA 4.0)**.
+
+To view a copy of this license, visit:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+### Summary (not a substitute for the license):
+- **Share** — copy and redistribute the material in any medium or format.
+- **Adapt** — remix, transform, and build upon the material for any purpose, even commercially.
+- **Attribution** — You must give appropriate credit, provide a link to the license, and indicate if changes were made.
+- **ShareAlike** — If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.
+- **No warranties** — All hardware designs are provided "as is" without warranty of any kind. Follow the solar safety warning in `README.md` at all times.
